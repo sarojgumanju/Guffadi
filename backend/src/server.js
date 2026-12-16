@@ -13,7 +13,7 @@ const __dirname = path.resolve();
 
 console.log("PATH NAME:", __dirname);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
