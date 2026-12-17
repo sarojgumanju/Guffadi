@@ -1,36 +1,22 @@
 
 import express from "express";
-import dotenv from "dotenv";
 import path from "path";
 
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
 
-dotenv.config();
+import config from "./config/config.js";
+import connectDB  from "./lib/db.js";
 
 const app = express();
 const __dirname = path.resolve();
 
-console.log("PATH NAME:", __dirname);
-
-const PORT = process.env.PORT || 3000;
-
-app.use(express.json());
+app.use(express.json()); // is Express middleware that parses incoming JSON request bodies and makes the parsed data available through req.body.  
 
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 
-// Make ready for deployment
-// if (process.env.NODE_ENV === "production") {
-//     const frontendPath = path.join(__dirname, "../frontend/dist");
-
-//     app.use(express.static(frontendPath));
-
-//     app.get("/{*splat}", (req, res) => {
-//         res.sendFile(path.join(frontendPath, "index.html"));
-//     });
-// }
-
-app.listen(PORT, () => {
-    console.log(`Server running on port: ${PORT}`);
+app.listen(config.port, config.hostname, () => {
+    console.log(`Server is running at http://${config.hostName}:${config.port}`);
+    connectDB();
 });
