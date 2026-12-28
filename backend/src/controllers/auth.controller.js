@@ -27,6 +27,7 @@ const signup = async (req, res) => {
       // secure: process.env.NODE_ENV === "development" ? false : true,
     });
 
+
     return res.status(201).json({
       success: true,
       message: "User registered successfully!",

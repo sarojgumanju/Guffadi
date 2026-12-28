@@ -1,5 +1,7 @@
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
+import sendEmail from "../utils/email.js";
+import config from "../config/config.js";
 
 const signup = async (userData) => {
   const { email, fullName, password } = userData;
@@ -29,7 +31,21 @@ const signup = async (userData) => {
   const hashedPassword = bcrypt.hashSync(password, salt);
 
   // create user
-  const newUser = await User.create({ ...userData, password: hashedPassword });
+  // const newUser = await User.create({ ...userData, password: hashedPassword });
+  const newUser = await User.create({
+    fullName: fullName.trim(),
+    email,
+    password: hashedPassword,
+  });
+
+  // Send welcome email
+
+  try {
+    // console.log(config.clientUrl);
+    await sendEmail(email, fullName, config.clientUrl);
+  } catch (error) {
+    console.error("Welcome email failed:", error.message);
+  }
 
   return newUser;
 };
