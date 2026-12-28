@@ -3,9 +3,9 @@ const router = express.Router();
 
 import authController from "../controllers/auth.controller.js";
 
-router.get("/login", authController.login);
+router.post("/login", authController.login);
 
-router.get("/logout", authController.logout);
+router.post("/logout", authController.logout);
 
 router.post("/signup", authController.signup);
 

@@ -50,4 +50,31 @@ const signup = async (userData) => {
   return newUser;
 };
 
-export default { signup };
+const login = async (userData) => {
+  const { email, password } = userData;
+  
+  // Validate input
+  if (!email || !password) {
+    throw new Error("Email and password are required!");
+  }
+  
+  const user = await User.findOne({email});
+  // console.log(user);
+  
+  if(!user){
+    throw new Error("Invalid email or password!");
+  }
+
+  const isPasswordCorrect = await bcrypt.compare(password, user.password);
+
+  if(!isPasswordCorrect) {
+    throw new Error("Invalid email or password!");
+  }
+
+  const userObject = user.toObject();
+  delete userObject.password;
+
+  return userObject;
+};
+
+export default { signup, login };
