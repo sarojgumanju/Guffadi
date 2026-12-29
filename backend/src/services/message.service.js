@@ -25,7 +25,9 @@ const getChatPartners = async (loggedInUserId) => {
     ),
   ];
 
-  const chatPartners = await User.find({_id: {$in:chatPartnerIds}}).select("-password");
+  const chatPartners = await User.find({ _id: { $in: chatPartnerIds } }).select(
+    "-password",
+  );
 
   return chatPartners;
 };
@@ -46,6 +48,16 @@ const sendMessage = async (receiverId, senderId, text, image) => {
   if (!text?.trim() && !image) {
     throw new Error("Message cannot be empty!");
   }
+
+  if (senderId.toString() === receiverId.toString()) {
+    throw new Error("Cannot send messages to yourself.");
+  }
+
+  const receiverExists = await User.exists({ _id: receiverId });
+  if (!receiverExists) {
+    throw new Error("Receiver not found!");
+  }
+
   let imageUrl = "";
   if (image) {
     const uploadResponse = await cloudinary.uploader.upload(image, {
