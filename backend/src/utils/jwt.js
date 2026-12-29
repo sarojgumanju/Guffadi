@@ -6,4 +6,8 @@ const generateToken = (data) => {
     return token;
 };
 
-export default {generateToken};
+const verifyToken = (token) => {
+    return jwt.verify(token, config.jwtSecret);
+}
+
+export default {generateToken, verifyToken};

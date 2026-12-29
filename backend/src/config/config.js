@@ -10,6 +10,11 @@ const config = {
     emailFrom: process.env.EMAIL_FROM || "", 
     senderName : process.env.EMAIL_FROM_NAME || "", 
     clientUrl : process.env.CLIENT_URL || "",
+    cloudinary: {
+        cloudName: process.env.CLOUDINARY_CLOUD_NAME || "", 
+        apiKey: process.env.CLOUDINARY_API_KEY || "", 
+        apiSecret: process.env.CLOUDINARY_API_SECRET || ""
+    }
 };
 
 export default config;

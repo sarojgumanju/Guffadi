@@ -2,6 +2,7 @@ import User from "../models/User.js";
 import bcrypt from "bcrypt";
 import sendEmail from "../utils/email.js";
 import config from "../config/config.js";
+import cloudinary from "../lib/cloudinary.js";
 
 const signup = async (userData) => {
   const { email, fullName, password } = userData;
@@ -52,22 +53,22 @@ const signup = async (userData) => {
 
 const login = async (userData) => {
   const { email, password } = userData;
-  
+
   // Validate input
   if (!email || !password) {
     throw new Error("Email and password are required!");
   }
-  
-  const user = await User.findOne({email});
+
+  const user = await User.findOne({ email });
   // console.log(user);
-  
-  if(!user){
+
+  if (!user) {
     throw new Error("Invalid email or password!");
   }
 
   const isPasswordCorrect = await bcrypt.compare(password, user.password);
 
-  if(!isPasswordCorrect) {
+  if (!isPasswordCorrect) {
     throw new Error("Invalid email or password!");
   }
 
@@ -77,4 +78,35 @@ const login = async (userData) => {
   return userObject;
 };
 
-export default { signup, login };
+
+const updateProfile = async (userId, userData) => {
+  const { profilePic } = userData;
+
+  // Validate profile picture
+  if (!profilePic) {
+    throw new Error("Profile picture is required!");
+  }
+
+  // Upload image to Cloudinary
+  const uploadResponse = await cloudinary.uploader.upload(profilePic);
+
+  // Update user profile
+  const updatedUser = await User.findByIdAndUpdate(
+    userId,
+    {
+      profilePic: uploadResponse.secure_url,
+    },
+    {
+      new: true,
+      runValidators: true,
+    },
+  ).select("-password");
+
+  if (!updatedUser) {
+    throw new Error("User not found!");
+  }
+
+  return updatedUser;
+};
+
+export default { signup, login, updateProfile };

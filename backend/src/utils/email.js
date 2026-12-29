@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { createWelcomeEmailTemplate } from "../../emails/emailTemplates.js";
+import { createWelcomeEmailTemplate } from "../emails/emailTemplates.js";
 import config from "../config/config.js";
 
 const resend = new Resend(config.resendApiKey);

@@ -79,7 +79,7 @@ const login = async (req, res) => {
 const logout = async (req, res) => {
   // simpler way
   // res.cookie("jwt", "", {maxAge: 0});
-  
+
   try {
     res.clearCookie("jwt", {
       httpOnly: true,
@@ -99,4 +99,22 @@ const logout = async (req, res) => {
   }
 };
 
-export default { signup, login, logout };
+const updateProfile = async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const updatedUser = await authService.updateProfile(userId, req.body);
+
+    return res.status(200).json({
+      success: true,
+      message: "Proile updated successfully!",
+      data: updatedUser,
+    });
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export default { signup, login, logout, updateProfile };
