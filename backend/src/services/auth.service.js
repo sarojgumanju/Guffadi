@@ -78,7 +78,6 @@ const login = async (userData) => {
   return userObject;
 };
 
-
 const updateProfile = async (userId, userData) => {
   const { profilePic } = userData;
 

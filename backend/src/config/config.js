@@ -14,7 +14,9 @@ const config = {
         cloudName: process.env.CLOUDINARY_CLOUD_NAME || "", 
         apiKey: process.env.CLOUDINARY_API_KEY || "", 
         apiSecret: process.env.CLOUDINARY_API_SECRET || ""
-    }
+    },
+    arcjetKey: process.env.ARCJET_KEY || "", 
+    arcjetEnv: process.env.ARCJET_ENV || "",
 };
 
 export default config;
