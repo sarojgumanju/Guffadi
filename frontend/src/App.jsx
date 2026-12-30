@@ -1,10 +1,17 @@
-import "./App.css";
-
+import { Route, Routes } from "react-router";
+import ChatPage from "./pages/ChatPage";
+import LoginPage from "./pages/LoginPage";
+import SignUpPage from "./pages/SignUpPage";
+ 
 function App() {
   return (
-    <>
-      <div className="text-red-500 text-2xl">Hi I am Saroj Gumanju.</div>
-    </>
+    <div className="min-h-screen bg-slate-600 relative flex items-center justify-center p-4 overflow-hidden">
+      <Routes>
+        <Route path="/" element={<ChatPage/>} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+      </Routes>
+    </div>
   );
 }
 
