@@ -32,6 +32,7 @@ const useAuthStore = create(
         try {
           const res = await axiosInstance.post("/api/auth/signup", data);
           set({ authUser: res.data.data });
+          localStorage.setItem("jwt", res.data.token);
           toast.success("Account created successfully!");
         } catch (error) {
           console.error("Signup error:", error.response?.data || error);
@@ -46,7 +47,7 @@ const useAuthStore = create(
         try {
           const res = await axiosInstance.post("/api/auth/login", data);
           set({ authUser: res.data.data });
-         // localStorage.setItem("jwt", authUser.token)
+          localStorage.setItem("jwt", res.data.token);
           toast.success("User logged in successfully!");
         } catch (error) {
           console.error("Login error:", error.response?.data || error);
@@ -69,9 +70,9 @@ const useAuthStore = create(
     }),
     {
       name: "auth-storage",
-      partialize: (state) => ({ authUser: state.authUser }),
-    }
-  )
+      // partialize: (state) => ({ authUser: state.authUser }),
+    },
+  ),
 );
 
 export default useAuthStore;

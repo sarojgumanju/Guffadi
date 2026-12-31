@@ -1,11 +1,11 @@
 import { Navigate, Route, Routes } from "react-router";
 import {Toaster} from "react-hot-toast";
-import ChatPage from "./pages/ChatPage";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
 import useAuthStore from "./stores/useAuthStore";
 import { useEffect } from "react";
 import PageLoader from "./components/PageLoader";
+import ChatPage from "./pages/ChatPage";
 
 function App() {
   const { authUser, isCheckingAuth, checkAuth } = useAuthStore();
