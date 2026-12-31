@@ -1,8 +1,8 @@
 
 const LoginPage = () => {
   return (
-    <div>
-      LoginPage
+    <div className="text-white">
+      LoginPage 
     </div>
   )
 }

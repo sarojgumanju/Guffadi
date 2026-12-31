@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 import cookieParser from "cookie-parser";
+import cors from "cors";
 
 import authRoutes from "./routes/auth.route.js";
 import messageRoutes from "./routes/message.route.js";
@@ -15,6 +16,7 @@ const __dirname = path.resolve();
 connectCloudinary();
 
 app.use(express.json()); // is Express middleware that parses incoming JSON request bodies and makes the parsed data available through req.body.
+app.use(cors({ origin: config.clientUrl, credentials: true }));
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
