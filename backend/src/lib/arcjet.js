@@ -7,13 +7,13 @@ const aj = arcjet({
   key: config.arcjetKey,
   rules: [
     // Shield protects your app from common attacks such as SQL injection
-    shield({ mode: "LIVE" }),
+    shield({ mode: "DRY_RUN" }),
     // Create a bot detection rule
     detectBot({
       mode: "LIVE", // Blocks requests. Use "DRY_RUN" to log only
       // Block all bots except the following
       allow: [
-        "CATEGORY:SEARCH_ENGINE", "POSTMAN"// Google, Bing, etc
+        "CATEGORY:SEARCH_ENGINE", "POSTMAN", "CATEGORY:MONITOR",// Google, Bing, etc
         // Uncomment to allow these other common bot categories
         // See the full list at https://arcjet.com/bot-list
         //"CATEGORY:MONITOR", // Uptime monitoring services

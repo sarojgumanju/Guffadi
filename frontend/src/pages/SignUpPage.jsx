@@ -4,7 +4,7 @@ import {
   LockOpenIcon,
   MailIcon,
   MessageCircleIcon,
-  UserIcon,
+  UserIcon,Eye, EyeOff
 } from "lucide-react";
 import { LoaderIcon } from "react-hot-toast";
 import { Link } from "react-router";
@@ -15,6 +15,7 @@ function SignUpPage() {
     email: "",
     password: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
   const { signup, isSigningUp } = useAuthStore();
 
   const handleSubmit = (e) => {
@@ -79,7 +80,7 @@ function SignUpPage() {
                 <div className="relative">
                   <LockOpenIcon className="auth-input-icon" />
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     value={formData.password}
                     onChange={(e) =>
                       setFormData({ ...formData, password: e.target.value })
@@ -87,6 +88,13 @@ function SignUpPage() {
                     className="input"
                     placeholder="Enter your password"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute top-3 text-slate-400 right-3 cursor-pointer "
+                  >
+                    {showPassword ? <Eye className="size-4"/> : <EyeOff className="size-4"/>}
+                  </button>
                 </div>
               </div>
 
@@ -118,7 +126,7 @@ function SignUpPage() {
         <div className="hidden md:w-1/2 md:flex items-center justify-center p-6 bg-gradient-to-bl from-slate-800/20 to-transparent">
           <div>
             <img
-              src="../../public/images/signup.png"
+              src="/images/signup.png"
               alt="signup"
               className="w-full h-auto object-contain"
             />
@@ -126,8 +134,6 @@ function SignUpPage() {
               <h3 className="text-xl font-medium text-cyan-400">
                 Start Your Journey Today
               </h3>
-
-              
             </div>
           </div>
         </div>
